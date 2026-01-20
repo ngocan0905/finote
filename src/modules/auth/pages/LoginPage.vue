@@ -11,17 +11,17 @@
       <CardContent class="space-y-4">
         <div class="space-y-2">
           <Label for="email">Email</Label>
-          <Input id="email" type="email" placeholder="you@example.com" />
+          <Input id="email" v-model="email" type="email" placeholder="you@example.com" />
         </div>
 
         <div class="space-y-2">
           <Label for="password">Mật khẩu</Label>
-          <Input id="password" type="password" />
+          <Input id="password" v-model="password" type="password" />
         </div>
       </CardContent>
 
       <CardFooter class="flex flex-col gap-3">
-        <Button class="w-full">Đăng nhập</Button>
+        <Button class="w-full" @click="onSubmit">Đăng nhập</Button>
 
         <Button variant="outline" class="w-full">
           Đăng nhập với Google
@@ -43,4 +43,21 @@ import {
   CardContent,
   CardFooter,
 } from '../../../components/ui/card'
+import { ref } from 'vue'
+import { authService } from '../services/auth.service'
+
+const email = ref('')
+const password = ref('')
+
+const onSubmit = async () => {
+  try {
+    await authService.login({
+      email: email.value,
+      password: password.value,
+    })
+    alert('Login success')
+  } catch (e) {
+    alert('Login failed')
+  }
+}
 </script>

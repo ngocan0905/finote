@@ -8,9 +8,6 @@ const axiosInstance = axios.create({
   },
 })
 
-/* =====================
-   Request interceptor
-===================== */
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('access_token')
@@ -22,9 +19,6 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
-/* =====================
-   Response interceptor
-===================== */
 axiosInstance.interceptors.response.use(
   (response) => response.data,
   (error) => {
