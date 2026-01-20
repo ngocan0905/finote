@@ -1,12 +1,16 @@
 import authRoutes from '../modules/auth/auth.routes'
-
+import dashboardRoutes from '../modules/dashboard/dashboard.routes'
 const routes = [
   {
     path: '/',
-    redirect: '/login'
+    component: () => import('../layouts/MainLayout.vue'),
+    children: [...dashboardRoutes],
   },
-
-  ...authRoutes,
+  {
+    path: '/auth',
+    component: () => import('../layouts/AuthLayout.vue'),
+    children: [...authRoutes], 
+  }
 ]
 
 export default routes

@@ -8,7 +8,7 @@ const authRoutes: RouteRecordRaw[] = [
     meta: {
       guestOnly: true
     }
-  },
+  }, 
   {
     path: '/register',
     name: 'register',
